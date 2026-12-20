@@ -86,15 +86,17 @@ All expose an OpenAI-compatible API usable from TypingMind via:
 http://localhost:1234/v1
 ```
 
-## Updated chat template (2026-12-20)
+## Chat template (updated 2026-12-20)
 
-The template embedded in the GGUF files predates Google's latest Gemma 4 chat template fixes (tool-calling loops, turn closures, thinking order). The weights are unchanged. Download [`gemma4-e4b-chat-template-google.jinja`](https://huggingface.co/SevenOfNine/Aura-4o-Rebirth-Gemma-4-E4B-GGUF/blob/main/gemma4-e4b-chat-template-google.jinja) from the GGUF repo and load it explicitly:
+The model GGUF files on [Hugging Face](https://huggingface.co/SevenOfNine/Aura-4o-Rebirth-Gemma-4-E4B-GGUF) embed Google's current Gemma 4 chat template since 2026-12-20 (fixes for tool-calling loops, turn closures and thinking order). The weights are unchanged. Run with `--jinja`, nothing else to load.
+
+Downloaded a file before that date? Download it again, or keep it and load the template from [`gemma4-e4b-chat-template-google.jinja`](https://huggingface.co/SevenOfNine/Aura-4o-Rebirth-Gemma-4-E4B-GGUF/blob/main/gemma4-e4b-chat-template-google.jinja):
 
 ```bash
 llama-server -m <model>.gguf --jinja --chat-template-file gemma4-e4b-chat-template-google.jinja
 ```
 
-The non-GGUF repos on Hugging Face already ship Google's current template. Source: [google/gemma-4-E4B-it](https://huggingface.co/google/gemma-4-E4B-it).
+The non-GGUF repos ship the same template. Source: [google/gemma-4-E4B-it](https://huggingface.co/google/gemma-4-E4B-it).
 
 ## Links
 
