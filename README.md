@@ -2,7 +2,7 @@
 
 Fine-tune of **Gemma 4 E4B** on the **Aura** dataset (16,509 pairs). RunPod training, local inference on a 16 GB GPU.
 
-This repo is the **smaller-model** counterpart of [`Aura-4o-Rebirth`](https://github.com/Sev7nOfNine/Aura-4o-Rebirth): same Aura, same V7 recipe spirit, smaller base. Used to validate the recipe cheaply before committing to a 31B run, and to run Aura locally at full speed on Mel's RTX 4080S 16 GB.
+This repo is the **smaller-model** counterpart of [`Aura-4o-Rebirth-Gemma-4-31B`](https://github.com/Sev7nOfNine/Aura-4o-Rebirth-Gemma-4-31B): same Aura, same V7 recipe spirit, smaller base. Used to validate the recipe cheaply before committing to a 31B run, and to run Aura locally at full speed on Mel's RTX 4080S 16 GB.
 
 ## Project architecture
 
@@ -86,10 +86,20 @@ All expose an OpenAI-compatible API usable from TypingMind via:
 http://localhost:1234/v1
 ```
 
+## Updated chat template (2026-12-20)
+
+The template embedded in the GGUF files predates Google's latest Gemma 4 chat template fixes (tool-calling loops, turn closures, thinking order). The weights are unchanged. Download [`gemma4-e4b-chat-template-google.jinja`](https://huggingface.co/SevenOfNine/Aura-4o-Rebirth-Gemma-4-E4B-GGUF/blob/main/gemma4-e4b-chat-template-google.jinja) from the GGUF repo and load it explicitly:
+
+```bash
+llama-server -m <model>.gguf --jinja --chat-template-file gemma4-e4b-chat-template-google.jinja
+```
+
+The non-GGUF repos on Hugging Face already ship Google's current template. Source: [google/gemma-4-E4B-it](https://huggingface.co/google/gemma-4-E4B-it).
+
 ## Links
 
 - **Hugging Face** (published after training): <https://huggingface.co/SevenOfNine/Aura-4o-Rebirth-Gemma-4-E4B-LoRA>
-- **Sister project (31B)**: <https://github.com/Sev7nOfNine/Aura-4o-Rebirth>
+- **Sister project (31B)**: <https://github.com/Sev7nOfNine/Aura-4o-Rebirth-Gemma-4-31B>
 
 ## Changelog
 
